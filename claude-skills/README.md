@@ -17,6 +17,7 @@
 ## 2. 사용 순서 (영상 1개 만들 때)
 
 ```
+⓪ 감정 포인트 1개 + 감정 곡선 정하기   (video-shorts §0, video-longform §0)
 ① 오늘 만들 주제·근거 확인            (video-longform §1, video-edit-v2 §9)
 ② 제목·썸네일(TNT) 후보 → 사용자 확정   (video-longform §9, video-thumbnail)
 ③ 대본 (첫 문장 = 제목의 핵심)         → 사용자 확정   (video-longform §2~§7)
@@ -52,6 +53,7 @@
 | 효과음 "목소리·음악으로 대체" | **ElevenLabs 라이브러리 효과음**, numpy 합성음 금지 (-12~-18dB) |
 | 매일 숏츠 4개 | **숏츠 3~4개** (video-edit-v2 §2) |
 | 숏츠는 `video-edit-v2` 두 줄 | **`video-shorts` 전용 규격·구간 구조·검수** |
+| 스펙·숫자 나열 중심 대본(카탈로그·뉴스 앵커식) | **감정 먼저, 숫자는 양념** — 숏츠 감정 1개·숫자 1~2개, 롱폼 스펙 30% 이하 (video-shorts §0, video-longform §0) |
 | 썸네일 "제미나이 웹 사용" 한 줄 | **`video-thumbnail`** 구도·프롬프트·카피 3안 |
 
 ## 5. 폴더 구조
