@@ -50,6 +50,7 @@
 | 자막 한 줄 20자 이내 | **세로 17자 / 롱폼 26자** (video-edit-v2 §5) |
 | 마블 플립북식 로고 인트로 재해석 | **인사·로고 없이** 가장 센 장면으로 시작 (video-longform §2) |
 | BGM 음성보다 -14dB | **-20dB** (video-edit-v2 §7) |
+| BGM은 Bensound 등 외부 무료 음원 사이트 | **BGM은 무조건 유튜브 오디오 라이브러리(YouTube Audio Library) 무클레임 음원만** — Bensound 등 외부 무료 음원 사이트 음악 절대 금지(Content ID 클레임·수익 제한) (video-edit-v2 §7) |
 | 효과음 "목소리·음악으로 대체" | **ElevenLabs 라이브러리 효과음**, numpy 합성음 금지 (-12~-18dB) |
 | 매일 숏츠 4개 | **숏츠 3~4개** (video-edit-v2 §2) |
 | 숏츠는 `video-edit-v2` 두 줄 | **`video-shorts` 전용 규격·구간 구조·검수** |
