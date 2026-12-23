@@ -66,6 +66,7 @@ claude-skills/
 ├── video-longform/SKILL.md
 ├── video-thumbnail/SKILL.md
 ├── video-edit-v2/SKILL.md
+├── voice-clone-install.md      (음성 복제 스킬 설치 지시서 — 스킬 아님, 2026-12-23)
 └── hook_study/학습노트.md      (분석·유지율 기록, 스킬 아님)
 ```
 
