@@ -28,7 +28,9 @@ DURS = [3.6, 4.2, 3.3, 3.9, 3.0, 4.4, 3.5]
 ZOOMS = [(1.0, .5, .5), (1.2, .3, .5), (1.1, .7, .4), (1.32, .5, .6), (1.15, .2, .5), (1.25, .8, .5)]
 cur = {'RX': 0.0, 'SF': 0.0}   # 소스별 재생 위치(윈도 누적)
 mix_flip = itertools.cycle(['SF', 'RX'])
-clips = []; t = 0.0; i = 0
+clips = []; t = 0.0; i = 0; rx_n = 0
+PHOTOS = sorted(__import__('glob').glob(B + '/tmp/photos/ph*.png'))
+PANS = ['in', 'l2r', 'out', 'r2l', 'in_hi', 'in_lo']
 def advance(src, dur):
     """윈도를 돌아가며 dur초 구간 선택(윈도 길이가 모자라면 다음 윈도)"""
     wins = [w for w in WIN[src] if w[1] - w[0] >= dur]
@@ -48,8 +50,13 @@ while t < TOTAL - 0.01:
     src = next(mix_flip) if tp == 'MIX' else tp
     # 소스 윈도 중 dur보다 긴 곳만
     ss = advance(src, dur)
+    photo = None
+    if src == 'RX':
+        if rx_n % 3 != 1 and PHOTOS:
+            photo = PHOTOS[(rx_n // 3 * 2 + rx_n % 3) % len(PHOTOS)]
+        rx_n += 1
     z, ax, ay = ZOOMS[i % len(ZOOMS)]
-    clips.append(dict(i=i, t0=t, dur=dur, src=src, ss=ss, z=z, ax=ax, ay=ay))
+    clips.append(dict(i=i, t0=t, dur=dur, src=src, ss=ss, z=z, ax=ax, ay=ay, photo=photo, pan=PANS[i % len(PANS)]))
     t += dur; i += 1
 json.dump(clips, open('tmp/clips.json', 'w'))
 os.makedirs('tmp/base', exist_ok=True)
@@ -57,6 +64,14 @@ def render(c):
     out = f"tmp/base/b{c['i']:04d}.mp4"
     if os.path.exists(out): return
     W, H = 2560, 1440
+    if c.get('photo'):
+        N = int(round(c['dur'] * 30)); p = c['pan']
+        zexp = {'in': f"1+0.18*on/{N}", 'out': f"1.18-0.18*on/{N}", 'l2r': '1.12', 'r2l': '1.12', 'in_hi': f"1+0.15*on/{N}", 'in_lo': f"1+0.15*on/{N}"}[p]
+        xexp = {'l2r': f"(iw-iw/zoom)*on/{N}", 'r2l': f"(iw-iw/zoom)*(1-on/{N})"}.get(p, "(iw-iw/zoom)/2")
+        yexp = {'in_hi': "(ih-ih/zoom)*0.2", 'in_lo': "(ih-ih/zoom)*0.8"}.get(p, "(ih-ih/zoom)/2")
+        vf = f"zoompan=z='{zexp}':x='{xexp}':y='{yexp}':d={N}:s={W}x{H}:fps=30,format=yuv420p"
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['photo'], '-vf', vf, '-frames:v', str(N), '-an', '-c:v', 'h264_videotoolbox', '-b:v', '16M', out], check=True)
+        return
     z = c['z']
     sw, sh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
     x = int((sw - W) * c['ax']); y = int((sh - H) * c['ay'])
